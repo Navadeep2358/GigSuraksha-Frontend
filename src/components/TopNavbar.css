@@ -1,0 +1,63 @@
+/* Navbar Container */
+
+.navbar{
+    background:#ffffff;
+    padding:15px 40px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+/* Flex Layout */
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Logo */
+
+.logo-section img{
+    height:40px;
+}
+
+/* Buttons Container */
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+}
+
+/* Login Button */
+
+.login-btn{
+    background:transparent;
+    border:1px solid #2563eb;
+    color:#2563eb;
+    padding:8px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:500;
+    transition:all 0.3s ease;
+}
+
+.login-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+/* Register Button */
+
+.register-btn{
+    background:#2563eb;
+    border:none;
+    color:white;
+    padding:8px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:500;
+    transition:all 0.3s ease;
+}
+
+.register-btn:hover{
+    background:#1d4ed8;
+}

@@ -1,0 +1,8 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="60" rx="12" fill="#0f172a"></rect>
+  <circle cx="35" cy="30" r="15" fill="#3b82f6"></circle>
+  <path d="M35 20 L45 25 L45 35 L35 40 L25 35 L25 25 Z" fill="white"></path>
+  <text x="60" y="37" fill="white" font-size="20" font-family="Arial" font-weight="bold">
+    GigSuraksha
+  </text>
+</svg>
