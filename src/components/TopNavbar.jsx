@@ -1,7 +1,7 @@
 /*
 Top Navbar Component
 
-Left side  : GigSuraksha Logo
+Left side  : GigSuraksha Logo + Website Name
 Right side : Login + Register buttons
 
 Uses framer-motion for smooth navbar animation
@@ -10,7 +10,7 @@ Uses framer-motion for smooth navbar animation
 import "./TopNavbar.css";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.png";
 
 function TopNavbar() {
 
@@ -25,12 +25,19 @@ function TopNavbar() {
 
       <div className="nav-container">
 
-        {/* Left Section → Logo */}
+        {/* Left Section */}
+
         <div className="logo-section">
+
           <img src={logo} alt="GigSuraksha Logo"/>
+
+          <h1 className="site-name">
+            GigSuraksha
+          </h1>
+
         </div>
 
-        {/* Right Section → Buttons */}
+        {/* Right Section */}
 
         <div className="nav-buttons">
 
