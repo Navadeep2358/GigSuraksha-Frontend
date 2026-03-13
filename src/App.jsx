@@ -3,7 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import TopNavbar from "./components/TopNavbar";
 import Footer from "./components/Footer";
 
-import PageInfo from "./Login Page/PageInfo";
+import Section1 from "./loginPage/section1";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -21,7 +22,7 @@ function App() {
         element={
           <>
             <TopNavbar />
-            <PageInfo />
+            <Section1 />
             <Footer />
           </>
         }

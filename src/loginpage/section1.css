@@ -1,0 +1,181 @@
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:100px 8%;
+background:linear-gradient(135deg,#f8fbff,#eaf3ff);
+min-height:85vh;
+overflow:hidden;
+}
+
+/* LEFT SIDE */
+
+.hero-left{
+width:50%;
+}
+
+.hero-title{
+font-size:60px;
+font-weight:700;
+color:#1a1a1a;
+margin-bottom:10px;
+}
+
+.hero-tagline{
+font-size:22px;
+color:#2563eb;
+font-weight:500;
+margin-bottom:20px;
+}
+
+.hero-desc{
+color:#555;
+line-height:1.7;
+margin-bottom:25px;
+font-size:16px;
+}
+
+/* FEATURES */
+
+.hero-features{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px;
+}
+
+.hero-features span{
+background:white;
+padding:10px 16px;
+border-radius:25px;
+font-size:14px;
+box-shadow:0 6px 18px rgba(0,0,0,0.07);
+cursor:pointer;
+transition:.3s;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+display:flex;
+gap:18px;
+}
+
+.primary{
+background:#2563eb;
+color:white;
+padding:14px 30px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.secondary{
+padding:14px 30px;
+border-radius:8px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+}
+
+/* RIGHT SIDE */
+
+.hero-right{
+width:50%;
+display:flex;
+justify-content:center;
+position:relative;
+}
+
+.animation-wrapper{
+position:relative;
+}
+
+/* GLOW BEHIND BIKE */
+
+.bike-glow{
+position:absolute;
+width:300px;
+height:300px;
+background:radial-gradient(circle,#dbeafe,#ffffff);
+border-radius:50%;
+top:40px;
+left:60px;
+filter:blur(40px);
+z-index:0;
+}
+
+/* BIKE */
+
+.delivery-animation{
+width:420px;
+z-index:2;
+position:relative;
+filter:drop-shadow(0px 20px 25px rgba(0,0,0,0.18));
+}
+
+/* FLOATING WEATHER */
+
+.weather{
+position:absolute;
+font-size:28px;
+animation:float 4s ease-in-out infinite;
+}
+
+.sun{
+top:5%;
+right:10%;
+animation-delay:0s;
+}
+
+.rain{
+bottom:20%;
+left:5%;
+animation-delay:1s;
+}
+
+.wind{
+top:35%;
+left:-20px;
+animation-delay:2s;
+}
+
+.thunder{
+bottom:10%;
+right:-15px;
+animation-delay:3s;
+}
+
+/* CLOUDS */
+
+.cloud{
+position:absolute;
+font-size:40px;
+opacity:0.5;
+animation:cloudMove 12s linear infinite;
+}
+
+.cloud1{
+top:-10px;
+left:-40px;
+}
+
+.cloud2{
+bottom:40px;
+right:-40px;
+animation-duration:15s;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+@keyframes cloudMove{
+0%{transform:translateX(0)}
+100%{transform:translateX(40px)}
+}
