@@ -1,0 +1,54 @@
+.admin-sidebar{
+width:220px;
+height:calc(100vh - 60px); /* full height minus top navbar */
+background:#020f2b;
+
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+
+padding-top:20px;
+}
+
+/* MENU ITEMS */
+
+.admin-sidebar ul{
+list-style:none;
+padding:0;
+margin:0;
+}
+
+.admin-sidebar li{
+padding:15px 20px;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:0.2s;
+}
+
+.admin-sidebar li:hover{
+background:#1e293b;
+}
+
+
+/* LOGOUT BUTTON */
+
+.logout-btn{
+margin:20px;
+padding:12px;
+
+background:#ef4444;
+color:white;
+
+border:none;
+border-radius:6px;
+
+cursor:pointer;
+font-size:15px;
+
+width:calc(100% - 40px);
+}
+
+.logout-btn:hover{
+background:#dc2626;
+}

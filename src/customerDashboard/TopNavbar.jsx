@@ -1,7 +1,10 @@
 import "./TopNavbar.css";
 import logo from "../assets/logo.png";
 
-function TopNavbar({ user, toggleSidebar }) {
+function TopNavbar(props) {
+
+  const user = props.user;
+  const toggleSidebar = props.toggleSidebar;
 
   return (
 
@@ -9,23 +12,33 @@ function TopNavbar({ user, toggleSidebar }) {
 
       <div className="nav-left">
 
-        <button className="menu-btn" onClick={toggleSidebar}>
+        <button
+          className="menu-btn"
+          onClick={toggleSidebar}
+        >
           ☰
         </button>
 
-        <img src={logo} alt="logo" className="nav-logo"/>
+        <div className="brand-container">
 
-        <span className="brand">
-          GigSuraksha
-        </span>
+          <img
+            src={logo}
+            alt="logo"
+            className="nav-logo"
+          />
+
+          <span className="brand">
+            GigSuraksha
+          </span>
+
+        </div>
 
       </div>
-
 
       <div className="nav-right">
 
         <div className="welcome-text">
-          Welcome, <span>{user?.name}</span>
+          Welcome, <span>{user ? user.name : ""}</span>
         </div>
 
         <div className="profile-icon">
@@ -37,6 +50,7 @@ function TopNavbar({ user, toggleSidebar }) {
     </header>
 
   );
+
 }
 
 export default TopNavbar;

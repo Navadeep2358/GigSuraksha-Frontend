@@ -1,0 +1,55 @@
+.how-section{
+padding:90px 8%;
+background:#f5f8fc;
+text-align:center;
+}
+
+.how-title{
+font-size:36px;
+font-weight:600;
+margin-bottom:50px;
+color:#1a1a1a;
+}
+
+/* STEPS LAYOUT */
+
+.steps{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* STEP CARD */
+
+.step{
+background:white;
+padding:30px 25px;
+width:200px;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.step-icon{
+font-size:34px;
+margin-bottom:10px;
+}
+
+.step h3{
+font-size:18px;
+margin-bottom:8px;
+}
+
+.step p{
+font-size:14px;
+color:#666;
+}
+
+/* ARROW */
+
+.step-arrow{
+font-size:26px;
+color:#2563eb;
+font-weight:bold;
+}

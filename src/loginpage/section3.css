@@ -1,0 +1,56 @@
+.solution-section{
+padding:90px 8%;
+background:#f8fbff;
+text-align:center;
+}
+
+.solution-title{
+font-size:36px;
+font-weight:600;
+margin-bottom:50px;
+color:#1a1a1a;
+}
+
+/* CARDS LAYOUT */
+
+.solution-cards{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* CARD */
+
+.solution-card{
+background:white;
+padding:40px 30px;
+width:280px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.solution-icon{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.solution-card h3{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.solution-card p{
+font-size:14px;
+color:#666;
+}
+
+/* ARROWS */
+
+.arrow{
+font-size:28px;
+color:#2563eb;
+font-weight:bold;
+}

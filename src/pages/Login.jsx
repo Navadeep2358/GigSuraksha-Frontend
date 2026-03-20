@@ -1,151 +1,312 @@
-/*
-Login Page Component
-
-Allows delivery partners to login using
-Email OR Mobile Number and Password
-*/
-
 import "./Login.css";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Login(){
 
-  const navigate = useNavigate();
+const navigate = useNavigate();
 
-  const [identifier,setIdentifier] = useState("");
-  const [password,setPassword] = useState("");
-  const [loading,setLoading] = useState(false);
+const [identifier,setIdentifier] = useState("");
+const [password,setPassword] = useState("");
+const [loading,setLoading] = useState(false);
+const [isAdminOTP,setIsAdminOTP] = useState(false);
+const [otp,setOtp] = useState(["","","","","",""]);
 
-  const handleLogin = async (e) => {
 
-    e.preventDefault();
+/* PREVENT LOGIN PAGE IF ALREADY LOGGED IN */
 
-    if(!identifier || !password){
-      alert("Please fill all fields");
-      return;
-    }
+useEffect(()=>{
 
-    try{
+const user = sessionStorage.getItem("user");
+const admin = sessionStorage.getItem("admin");
 
-      setLoading(true);
+if(user){
+navigate("/customer/home",{replace:true});
+return;
+}
 
-      const res = await fetch(
-        "http://localhost:5000/api/auth/login",
-        {
-          method:"POST",
-          headers:{
-            "Content-Type":"application/json"
-          },
-          body:JSON.stringify({
-            identifier,
-            password
-          })
-        }
-      );
+if(admin){
+navigate("/admin/dashboard",{replace:true});
+}
 
-      const data = await res.json();
+},[navigate]);
 
-      setLoading(false);
 
-      if(data.message === "Login successful"){
 
-        localStorage.setItem(
-          "user",
-          JSON.stringify(data.user)
-        );
+/* BLOCK BACK BUTTON */
 
-        navigate("/customer/home");
+useEffect(()=>{
 
-      }else{
+window.history.pushState(null,null,window.location.href);
 
-        alert(data.message);
+window.onpopstate = function(){
+window.history.go(1);
+};
 
-      }
+},[]);
 
-    }catch(err){
 
-      console.log(err);
-      alert("Server error");
-      setLoading(false);
 
-    }
+/* OTP INPUT */
 
-  };
+const handleOtpChange = (value,index)=>{
 
-  return(
+if(isNaN(value)) return;
 
-    <div className="login-page">
+const newOtp=[...otp];
+newOtp[index]=value;
 
-      <motion.div
-        className="login-container"
-        initial={{opacity:0, y:40}}
-        animate={{opacity:1, y:0}}
-        transition={{duration:0.6}}
-      >
+setOtp(newOtp);
 
-        <h2>Login to GigSuraksha</h2>
+if(value && index < 5){
+document.getElementById(`otp-${index+1}`)?.focus();
+}
 
-        <p className="login-subtitle">
-          Protect your income with AI powered insurance
-        </p>
+};
 
-        <form
-          className="login-form"
-          onSubmit={handleLogin}
-        >
 
-          {/* Email or Mobile */}
 
-          <input
-            type="text"
-            placeholder="Email or Mobile Number"
-            value={identifier}
-            onChange={(e)=>setIdentifier(e.target.value)}
-            required
-          />
+/* LOGIN */
 
-          {/* Password */}
+const handleLogin = async (e)=>{
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e)=>setPassword(e.target.value)}
-            required
-          />
+e.preventDefault();
 
-          <div className="forgot-section">
-            <Link to="/forgot-password">
-              Forgot Password?
-            </Link>
-          </div>
+try{
 
-          <button
-            className="login-btn-main"
-            type="submit"
-          >
-            {loading ? "Logging in..." : "Login"}
-          </button>
+setLoading(true);
 
-        </form>
+const res = await fetch(
+"http://localhost:5000/api/auth/login",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+credentials:"include",
+body:JSON.stringify({
+identifier,
+password
+})
+}
+);
 
-        <p className="register-text">
+const data = await res.json();
 
-          Don't have an account?
+setLoading(false);
 
-          <Link to="/register">
-            Register
-          </Link>
 
-        </p>
+/* USER LOGIN */
 
-      </motion.div>
+if(data.role === "user"){
 
-    </div>
+sessionStorage.setItem(
+"user",
+JSON.stringify(data.user)
+);
 
-  )
+/* REMOVE LOGIN PAGE FROM HISTORY */
+
+navigate("/customer/home",{replace:true});
+
+}
+
+
+/* ADMIN LOGIN */
+
+else if(data.role === "admin"){
+
+setIsAdminOTP(true);
+
+}
+
+else{
+
+alert(data.message || "Login failed");
+
+}
+
+}catch(err){
+
+console.log(err);
+alert("Server error");
+setLoading(false);
+
+}
+
+};
+
+
+
+/* ADMIN OTP */
+
+const verifyAdminOTP = async (e)=>{
+
+e.preventDefault();
+
+const otpValue = otp.join("");
+
+if(!otpValue){
+alert("Enter OTP");
+return;
+}
+
+try{
+
+setLoading(true);
+
+const res = await fetch(
+"http://localhost:5000/api/admin/verify-otp",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+credentials:"include",
+body:JSON.stringify({ otp:otpValue })
+}
+);
+
+const data = await res.json();
+
+setLoading(false);
+
+if(data.message === "Admin login successful"){
+
+sessionStorage.setItem(
+"admin",
+JSON.stringify({role:"admin"})
+);
+
+/* REMOVE LOGIN PAGE FROM HISTORY */
+
+navigate("/admin/dashboard",{replace:true});
+
+}else{
+
+alert(data.message);
+
+}
+
+}catch(err){
+
+console.log(err);
+alert("OTP verification failed");
+setLoading(false);
+
+}
+
+};
+
+
+return(
+
+<div className="login-page">
+
+<motion.div
+className="login-container"
+initial={{opacity:0,y:40}}
+animate={{opacity:1,y:0}}
+transition={{duration:0.6}}
+>
+
+<h2>Login to GigSuraksha</h2>
+
+<p className="login-subtitle">
+Protect your income with AI powered insurance
+</p>
+
+
+{/* LOGIN FORM */}
+
+{!isAdminOTP && (
+
+<form className="login-form" onSubmit={handleLogin}>
+
+<input
+type="text"
+placeholder="Email or Mobile Number"
+value={identifier}
+onChange={(e)=>setIdentifier(e.target.value)}
+required
+/>
+
+<input
+type="password"
+placeholder="Password"
+value={password}
+onChange={(e)=>setPassword(e.target.value)}
+required
+/>
+
+<div className="forgot-section">
+<Link to="/forgot-password">Forgot Password?</Link>
+</div>
+
+<button
+className="login-btn-main"
+type="submit"
+disabled={loading}
+>
+
+{loading ? "Logging in..." : "Login"}
+
+</button>
+
+</form>
+
+)}
+
+
+{/* ADMIN OTP */}
+
+{isAdminOTP && (
+
+<form className="login-form" onSubmit={verifyAdminOTP}>
+
+<p style={{marginBottom:"10px"}}>Enter Admin OTP</p>
+
+<div className="otp-inputs">
+
+{otp.map((data,index)=>(
+
+<input
+key={index}
+id={`otp-${index}`}
+type="text"
+maxLength="1"
+value={data}
+onChange={(e)=>handleOtpChange(e.target.value,index)}
+/>
+
+))}
+
+</div>
+
+<button
+className="login-btn-main"
+type="submit"
+disabled={loading}
+>
+
+{loading ? "Verifying..." : "Verify OTP"}
+
+</button>
+
+</form>
+
+)}
+
+<p className="register-text">
+Don't have an account? <Link to="/register">Register</Link>
+</p>
+
+</motion.div>
+
+</div>
+
+);
 
 }
 

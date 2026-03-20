@@ -1,0 +1,49 @@
+.admin-container{
+
+  display:flex;
+  height:100vh;
+  background:#0f172a;
+  color:white;
+
+}
+
+.admin-content{
+
+  flex:1;
+  padding:80px 40px;
+  margin-left:240px;
+
+}
+
+.admin-cards{
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-top:30px;
+
+}
+
+.admin-card{
+
+  background:#1e293b;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+
+}
+
+.admin-card h3{
+
+  margin:0;
+  font-size:16px;
+  color:#94a3b8;
+
+}
+
+.admin-card p{
+
+  font-size:28px;
+  margin-top:10px;
+
+}

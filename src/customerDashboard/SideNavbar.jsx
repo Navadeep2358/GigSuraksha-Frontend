@@ -7,25 +7,44 @@ function SideNavbar({ open }) {
 
   const logout = () => {
 
-    localStorage.removeItem("user");
-    navigate("/");
+    sessionStorage.clear();
+
+    navigate("/", { replace: true });
 
   };
 
   return (
 
-    <div className={`sidebar ${open ? "open" : ""}`}>
+    <div className={"sidebar " + (open ? "open" : "")}>
 
-      <h2 className="menu-title">
-        Menu
-      </h2>
+      <h2 className="menu-title">Menu</h2>
 
-      <button className="menu-item">
+      <button
+        className="menu-item"
+        onClick={() => navigate("/customer/home")}
+      >
         📊 Dashboard
       </button>
 
-      <button className="menu-item">
+      <button
+        className="menu-item"
+        onClick={() => navigate("/customer/profile")}
+      >
         👤 Profile
+      </button>
+
+      <button
+        className="menu-item"
+        onClick={() => navigate("/customer/change-password")}
+      >
+        🔐 Change Password
+      </button>
+
+      <button
+        className="menu-item"
+        onClick={() => navigate("/customer/platform")}
+      >
+        🚚 Platform
       </button>
 
       <button

@@ -1,0 +1,36 @@
+.impact-section{
+padding:90px 8%;
+background:#f5f8fc;
+text-align:center;
+}
+
+.impact-title{
+font-size:36px;
+font-weight:600;
+margin-bottom:50px;
+}
+
+.impact-cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.impact-card{
+background:white;
+padding:40px;
+width:220px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.impact-card h3{
+font-size:32px;
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.impact-card p{
+color:#555;
+}

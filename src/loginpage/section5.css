@@ -1,0 +1,58 @@
+.pricing-section{
+padding:90px 8%;
+background:#f8fbff;
+text-align:center;
+}
+
+.pricing-title{
+font-size:36px;
+margin-bottom:50px;
+}
+
+.pricing-cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.pricing-card{
+background:white;
+padding:40px 30px;
+width:260px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.price{
+font-size:28px;
+color:#2563eb;
+margin:20px 0;
+}
+
+/* Bronze */
+
+.bronze{
+border:2px solid #cd7f32;
+}
+
+/* Silver */
+
+.silver{
+border:2px solid #c0c0c0;
+}
+
+/* Gold */
+
+.gold{
+border:2px solid #ffd700;
+}
+
+.pricing-card button{
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+}

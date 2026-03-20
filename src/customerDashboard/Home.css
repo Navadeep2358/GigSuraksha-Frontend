@@ -70,3 +70,14 @@
   }
 
 }
+.home-page{
+padding:110px 40px;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.3s;
+}
+
+.home-page.shift{
+margin-left:280px;
+}
